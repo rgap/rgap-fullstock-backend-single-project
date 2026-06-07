@@ -3,6 +3,26 @@
 ### Root
 GET {{baseUrl}}/
 
+### Register user
+POST {{baseUrl}}/api/register
+Content-Type: application/json
+
+{
+  "email": "marcus@email.com",
+  "password": "marcus123",
+  "confirmPassword": "marcus123"
+}
+
+### Register validation error
+POST {{baseUrl}}/api/register
+Content-Type: application/json
+
+{
+  "email": "marcus",
+  "password": "marcus123",
+  "confirmPassword": "marcus124"
+}
+
 ### List categories
 GET {{baseUrl}}/api/categories
 
