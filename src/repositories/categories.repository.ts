@@ -1,45 +1,42 @@
+import { pool } from "@/db/index.js";
 import type { Category } from "@/models/category.model.js";
 
-const mockCategories: Category[] = [
-  {
-    id: 1,
-    title: "Polos",
-    slug: "polos",
-    imgSrc: "/images/polos.jpg",
-    alt: "Hombre luciendo polo azul",
-    description: "Polos exclusivos para desarrolladores.",
-    createdAt: "2025-10-14T01:53:10.703Z",
-    updatedAt: "2025-10-14T01:53:10.703Z",
-  },
-  {
-    id: 2,
-    title: "Tazas",
-    slug: "tazas",
-    imgSrc: "/images/tazas.jpg",
-    alt: "Tazas con diseño de código",
-    description: "Tazas ideales para programadores.",
-    createdAt: "2025-10-14T01:53:10.703Z",
-    updatedAt: "2025-10-14T01:53:10.703Z",
-  },
-  {
-    id: 3,
-    title: "Stickers",
-    slug: "stickers",
-    imgSrc: "/images/stickers.jpg",
-    alt: "Stickers de desarrollo web",
-    description: "Personaliza tu espacio con stickers de programación.",
-    createdAt: "2025-10-14T01:53:10.703Z",
-    updatedAt: "2025-10-14T01:53:10.703Z",
-  },
-];
+interface CategoryRow {
+  id: number;
+  title: string;
+  slug: string;
+  img_src: string;
+  alt: string;
+  description: string;
+  created_at: Date;
+  updated_at: Date;
+}
+
+function mapRowToCategory(row: CategoryRow): Category {
+  return {
+    id: row.id,
+    title: row.title,
+    slug: row.slug,
+    imgSrc: row.img_src,
+    alt: row.alt,
+    description: row.description,
+    createdAt: row.created_at.toISOString(),
+    updatedAt: row.updated_at.toISOString(),
+  };
+}
 
 export const categoriesRepository = {
   async findAll(): Promise<Category[]> {
-    return mockCategories;
+    const result = await pool.query<CategoryRow>("SELECT * FROM categories");
+    return result.rows.map(mapRowToCategory);
   },
 
   async findById(id: number): Promise<Category | null> {
-    const category = mockCategories.find((c) => c.id === id);
-    return category || null;
+    const result = await pool.query<CategoryRow>(
+      "SELECT * FROM categories WHERE id = $1",
+      [id]
+    );
+    const row = result.rows[0];
+    return row ? mapRowToCategory(row) : null;
   },
 };
