@@ -1,9 +1,27 @@
 import env from "@/env.js";
-import { Pool } from "pg";
+import camelcaseKeys from "camelcase-keys";
+import { Pool, type QueryResultRow } from "pg";
 
 export const pool = new Pool({
   connectionString: env.DATABASE_URL,
 });
+
+export async function query<T extends QueryResultRow>(
+  text: string,
+  params?: unknown[]
+) {
+  const start = Date.now();
+  const result = await pool.query<T>(text, params);
+  const duration = Date.now() - start;
+
+  console.log("executed query", {
+    text,
+    duration: `${duration}ms`,
+    rows: result.rowCount,
+  });
+
+  return { ...result, rows: camelcaseKeys(result.rows) as T[] };
+}
 
 export async function testConnection(): Promise<void> {
   try {
