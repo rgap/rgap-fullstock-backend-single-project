@@ -2,17 +2,27 @@ import dotenv from "dotenv";
 dotenv.config();
 
 interface Env {
-  PORT: number;
   DATABASE_URL: string;
+  PORT: number;
+  SESSION_SECRET: string;
+  SESSION_NAME: string;
+  SESSION_MAX_AGE_HOURS: number;
 }
 
 const env: Env = {
-  PORT: Number(process.env["PORT"]) || 3000,
   DATABASE_URL: process.env["DATABASE_URL"]!,
+  PORT: Number(process.env["PORT"]) || 3000,
+  SESSION_SECRET: process.env["SESSION_SECRET"]!,
+  SESSION_NAME: process.env["SESSION_NAME"] || "sessionId",
+  SESSION_MAX_AGE_HOURS: Number(process.env["SESSION_MAX_AGE_HOURS"]) || 24,
 };
 
 if (!env.DATABASE_URL) {
   throw new Error("DATABASE_URL is not set");
+}
+
+if (!env.SESSION_SECRET) {
+  throw new Error("SESSION_SECRET is not set");
 }
 
 export default env;
