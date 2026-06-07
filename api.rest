@@ -1,0 +1,16 @@
+@baseUrl = http://localhost:3000
+
+### Root
+GET {{baseUrl}}/
+
+### List categories
+GET {{baseUrl}}/api/categories
+
+### Get category by id
+GET {{baseUrl}}/api/categories/1
+
+### Category not found
+GET {{baseUrl}}/api/categories/999
+
+### Invalid category id
+GET {{baseUrl}}/api/categories/abc
