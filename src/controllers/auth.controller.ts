@@ -85,4 +85,22 @@ export const authController = {
       return next(error);
     }
   },
+
+  async me(req: Request, res: Response, next: NextFunction) {
+    try {
+      const userId = req.session.userId;
+      if (!userId) {
+        throw new UnauthorizedError("Usuario no autenticado");
+      }
+
+      const user = await usersService.getUserById(userId);
+      if (!user) {
+        throw new UnauthorizedError("Usuario no encontrado");
+      }
+
+      return res.status(200).json({ data: toUserDto(user) });
+    } catch (error) {
+      return next(error);
+    }
+  },
 };

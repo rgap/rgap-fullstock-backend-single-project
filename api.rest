@@ -41,6 +41,9 @@ Content-Type: application/json
   "password": "wrong-password"
 }
 
+### Current authenticated user
+GET {{baseUrl}}/api/me
+
 ### List categories
 GET {{baseUrl}}/api/categories
 
