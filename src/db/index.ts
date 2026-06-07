@@ -11,16 +11,20 @@ export async function query<T extends QueryResultRow>(
   params?: unknown[]
 ) {
   const start = Date.now();
-  const result = await pool.query<T>(text, params);
+  const res = await pool.query<T>(text, params);
   const duration = Date.now() - start;
 
   console.log("executed query", {
     text,
     duration: `${duration}ms`,
-    rows: result.rowCount,
+    rows: res.rowCount,
   });
 
-  return { ...result, rows: camelcaseKeys(result.rows) as T[] };
+  return { ...res, rows: camelcaseKeys(res.rows) as T[] };
+}
+
+export function getClient() {
+  return pool.connect();
 }
 
 export async function testConnection(): Promise<void> {
