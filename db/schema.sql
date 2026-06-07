@@ -2,7 +2,7 @@
 -- PostgreSQL database dump
 --
 
-\restrict tTpvwYhoh6w0HJj9NzghgHyiJfCGhLqP9nquv9plfACM0tRSjSpFvGYPU5KdgWf
+\restrict NMkav1PLqhsvnAtKiBZTxfGRM2zz2X7e5Yo1m07zSjPTqbQLqHxyXglHJ4adF9J
 
 -- Dumped from database version 16.1 (Debian 16.1-1.pgdg120+1)
 -- Dumped by pg_dump version 16.14 (Debian 16.14-1.pgdg13+1)
@@ -100,6 +100,17 @@ CREATE TABLE public.schema_migrations (
 
 
 --
+-- Name: sessions; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.sessions (
+    sid text NOT NULL,
+    sess jsonb NOT NULL,
+    expire timestamp(6) with time zone NOT NULL
+);
+
+
+--
 -- Name: users; Type: TABLE; Schema: public; Owner: -
 --
 
@@ -179,6 +190,14 @@ ALTER TABLE ONLY public.schema_migrations
 
 
 --
+-- Name: sessions sessions_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.sessions
+    ADD CONSTRAINT sessions_pkey PRIMARY KEY (sid);
+
+
+--
 -- Name: users users_email_key; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
@@ -195,6 +214,13 @@ ALTER TABLE ONLY public.users
 
 
 --
+-- Name: idx_session_expire; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX idx_session_expire ON public.sessions USING btree (expire);
+
+
+--
 -- Name: products products_category_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
@@ -206,5 +232,5 @@ ALTER TABLE ONLY public.products
 -- PostgreSQL database dump complete
 --
 
-\unrestrict tTpvwYhoh6w0HJj9NzghgHyiJfCGhLqP9nquv9plfACM0tRSjSpFvGYPU5KdgWf
+\unrestrict NMkav1PLqhsvnAtKiBZTxfGRM2zz2X7e5Yo1m07zSjPTqbQLqHxyXglHJ4adF9J
 
