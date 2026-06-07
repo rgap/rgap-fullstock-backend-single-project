@@ -2,6 +2,7 @@ import { toUserDto } from "@/models/user.model.js";
 import { usersService } from "@/services/users.service.js";
 import { UnauthorizedError, ValidationError } from "@/shared/errors.js";
 import { verifyPassword } from "@/shared/hash.js";
+import { commitSession } from "@/shared/session.js";
 import type { LoginRequest, RegisterRequest } from "@/types/auth.types.js";
 import type { NextFunction, Request, Response } from "express";
 
@@ -41,6 +42,8 @@ export const authController = {
 
       const user = await usersService.createUser(email, password);
 
+      await commitSession(req, { userId: user.id });
+
       return res.status(201).json({ data: toUserDto(user) });
     } catch (error) {
       return next(error);
@@ -74,6 +77,8 @@ export const authController = {
           "Correo electrónico o contraseña inválidos"
         );
       }
+
+      await commitSession(req, { userId: user.id });
 
       return res.status(200).json({ data: toUserDto(user) });
     } catch (error) {
