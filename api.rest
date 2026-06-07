@@ -44,6 +44,9 @@ Content-Type: application/json
 ### Current authenticated user
 GET {{baseUrl}}/api/me
 
+### Logout current user
+POST {{baseUrl}}/api/logout
+
 ### List categories
 GET {{baseUrl}}/api/categories
 

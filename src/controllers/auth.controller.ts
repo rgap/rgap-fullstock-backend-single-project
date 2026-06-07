@@ -2,7 +2,7 @@ import { toUserDto } from "@/models/user.model.js";
 import { usersService } from "@/services/users.service.js";
 import { UnauthorizedError, ValidationError } from "@/shared/errors.js";
 import { verifyPassword } from "@/shared/hash.js";
-import { commitSession } from "@/shared/session.js";
+import { commitSession, destroySession } from "@/shared/session.js";
 import type { LoginRequest, RegisterRequest } from "@/types/auth.types.js";
 import type { NextFunction, Request, Response } from "express";
 
@@ -99,6 +99,15 @@ export const authController = {
       }
 
       return res.status(200).json({ data: toUserDto(user) });
+    } catch (error) {
+      return next(error);
+    }
+  },
+
+  async logout(req: Request, res: Response, next: NextFunction) {
+    try {
+      await destroySession(req);
+      return res.sendStatus(204);
     } catch (error) {
       return next(error);
     }
