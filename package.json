@@ -11,6 +11,7 @@
     "migrate:down": "dbmate down",
     "migrate:status": "dbmate status",
     "migrate:new": "dbmate new",
+    "schema:dump": "dbmate dump",
     "db:seed": "dotenv -- sh -c 'psql $DATABASE_URL -f db/seed.sql'",
     "db:reset": "dbmate drop && dbmate up && npm run db:seed",
     "lint": "eslint .",
