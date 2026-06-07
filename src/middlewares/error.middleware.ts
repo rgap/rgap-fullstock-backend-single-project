@@ -1,21 +1,45 @@
 import type { Request, Response, NextFunction } from "express";
+import {
+  ValidationError,
+  UnauthorizedError,
+  NotFoundError,
+  BadRequestError,
+  ConflictError,
+} from "@/shared/errors.js";
 
 export function notFoundHandler(
   _req: Request,
   _res: Response,
   next: NextFunction
 ) {
-  const error = Object.assign(new Error("Resource not found"), { status: 404 });
-  next(error);
+  next(new NotFoundError("Resource not found"));
 }
 
 export function errorHandler(
-  err: Error & { status?: number },
+  err: Error,
   _req: Request,
   res: Response,
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
   _next: NextFunction
 ) {
-  const status = err.status ?? 500;
-  res.status(status).json({ error: err.message });
+  console.error(err);
+
+  if (err instanceof BadRequestError) {
+    return res.status(400).json({ error: err.message });
+  }
+  if (err instanceof UnauthorizedError) {
+    return res.status(401).json({ error: err.message });
+  }
+  if (err instanceof NotFoundError) {
+    return res.status(404).json({ error: err.message });
+  }
+  if (err instanceof ValidationError) {
+    return res.status(422).json({ error: err.message, errors: err.errors });
+  }
+  if (err instanceof ConflictError) {
+    return res.status(409).json({ error: err.message });
+  }
+
+  res.status(500).json({ error: "Error interno del servidor" });
+  return;
 }
