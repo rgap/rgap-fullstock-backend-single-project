@@ -1,7 +1,8 @@
 import { toUserDto } from "@/models/user.model.js";
 import { usersService } from "@/services/users.service.js";
-import { ValidationError } from "@/shared/errors.js";
-import type { RegisterRequest } from "@/types/auth.types.js";
+import { UnauthorizedError, ValidationError } from "@/shared/errors.js";
+import { verifyPassword } from "@/shared/hash.js";
+import type { LoginRequest, RegisterRequest } from "@/types/auth.types.js";
 import type { NextFunction, Request, Response } from "express";
 
 export const authController = {
@@ -41,6 +42,40 @@ export const authController = {
       const user = await usersService.createUser(email, password);
 
       return res.status(201).json({ data: toUserDto(user) });
+    } catch (error) {
+      return next(error);
+    }
+  },
+
+  async login(req: Request, res: Response, next: NextFunction) {
+    try {
+      const body = req.body as Partial<LoginRequest>;
+      const email = body.email?.trim() ?? "";
+      const password = body.password ?? "";
+
+      if (!email || !password) {
+        throw new UnauthorizedError(
+          "Correo electrónico o contraseña inválidos"
+        );
+      }
+
+      const user = await usersService.getUserByEmail(email);
+
+      if (!user) {
+        throw new UnauthorizedError(
+          "Correo electrónico o contraseña inválidos"
+        );
+      }
+
+      const isValidPassword = await verifyPassword(password, user.password);
+
+      if (!isValidPassword) {
+        throw new UnauthorizedError(
+          "Correo electrónico o contraseña inválidos"
+        );
+      }
+
+      return res.status(200).json({ data: toUserDto(user) });
     } catch (error) {
       return next(error);
     }

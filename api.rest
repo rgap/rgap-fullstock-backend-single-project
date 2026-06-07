@@ -23,6 +23,24 @@ Content-Type: application/json
   "confirmPassword": "marcus124"
 }
 
+### Login user
+POST {{baseUrl}}/api/login
+Content-Type: application/json
+
+{
+  "email": "marcus@email.com",
+  "password": "marcus123"
+}
+
+### Login invalid credentials
+POST {{baseUrl}}/api/login
+Content-Type: application/json
+
+{
+  "email": "marcus@email.com",
+  "password": "wrong-password"
+}
+
 ### List categories
 GET {{baseUrl}}/api/categories
 
