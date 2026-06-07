@@ -1,12 +1,17 @@
 import js from "@eslint/js";
 import globals from "globals";
+import tseslint from "typescript-eslint";
 
-export default [
+export default tseslint.config([
     {
-        files: ["**/*.js"],
+        files: ["**/*.{js,ts}"],
         languageOptions: {
             globals: globals.node,
         },
-        rules: js.configs.recommended.rules,
-    }
-];
+    },
+    js.configs.recommended,
+    ...tseslint.configs.recommended,
+    {
+        ignores: ["dist/**"],
+    },
+]);
