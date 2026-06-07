@@ -14,3 +14,18 @@ GET {{baseUrl}}/api/categories/999
 
 ### Invalid category id
 GET {{baseUrl}}/api/categories/abc
+
+### Get product by id
+GET {{baseUrl}}/api/products/1
+
+### Product not found
+GET {{baseUrl}}/api/products/999
+
+### Invalid product id
+GET {{baseUrl}}/api/products/abc
+
+### List products by category id
+GET {{baseUrl}}/api/categories/1/products
+
+### Category not found when listing products
+GET {{baseUrl}}/api/categories/999/products

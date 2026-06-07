@@ -1,5 +1,6 @@
 import { Router } from "express";
 import categoriesRoutes from "@/routes/categories.routes.js";
+import productsRoutes from "@/routes/products.routes.js";
 
 const router = Router();
 
@@ -8,5 +9,6 @@ router.get("/", (_req, res) => {
 });
 
 router.use("/api/categories", categoriesRoutes);
+router.use("/api/products", productsRoutes);
 
 export default router;
