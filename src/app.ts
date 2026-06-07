@@ -1,13 +1,12 @@
 import express from "express";
 import morgan from "morgan";
+import routes from "@/routes.js";
 
 const app = express();
 
 app.use(morgan("dev"));
 app.use(express.json());
 
-app.get("/", (req, res) => {
-  res.json({ message: "Fullstock API - Node.js & Express" });
-});
+app.use(routes);
 
 export default app;
