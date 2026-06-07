@@ -10,13 +10,4 @@ export const categoriesController = {
       return next(error);
     }
   },
-
-  async getCategoryById(req: Request, res: Response, next: NextFunction) {
-    try {
-      const category = await categoriesService.getCategoryById(req.params.id);
-      return res.json({ data: category });
-    } catch (error) {
-      return next(error);
-    }
-  },
 };

@@ -5,7 +5,7 @@ export interface Product {
   price: number;
   description: string;
   categoryId: number;
-  features: string[];
+  features: Record<string, unknown> | null; // JSONB field
   createdAt: string;
   updatedAt: string;
 }

@@ -6,6 +6,5 @@ const router = Router();
 
 router.get("/", categoriesController.getCategories);
 router.get("/:categoryId/products", productsController.getProductsByCategoryId);
-router.get("/:id", categoriesController.getCategoryById);
 
 export default router;

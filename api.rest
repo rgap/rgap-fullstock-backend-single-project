@@ -1,75 +1,57 @@
-@baseUrl = http://localhost:3000
 
-### Root
-GET {{baseUrl}}/
+# REST API Test File
 
-### Register user
-POST {{baseUrl}}/api/register
+# =====================
+# Variables
+# =====================
+
+@baseUrl = http://localhost:3000/api
+@testEmail = testino@mail.com
+@testPassword = letmein
+
+
+# =====================
+# Auth Endpoints
+# =====================
+
+### Register a new user
+POST {{baseUrl}}/register
 Content-Type: application/json
 
 {
-  "email": "marcus@email.com",
-  "password": "marcus123",
-  "confirmPassword": "marcus123"
+  "email": "{{testEmail}}",
+  "password": "{{testPassword}}",
+  "confirmPassword": "{{testPassword}}"
 }
 
-### Register validation error
-POST {{baseUrl}}/api/register
+### Login
+POST {{baseUrl}}/login
 Content-Type: application/json
 
 {
-  "email": "marcus",
-  "password": "marcus123",
-  "confirmPassword": "marcus124"
+  "email": "{{testEmail}}",
+  "password": "{{testPassword}}"
 }
 
-### Login user
-POST {{baseUrl}}/api/login
-Content-Type: application/json
+### Get current user profile (requires login)
+GET {{baseUrl}}/me
 
-{
-  "email": "marcus@email.com",
-  "password": "marcus123"
-}
+### Logout (requires login)
+POST {{baseUrl}}/logout
 
-### Login invalid credentials
-POST {{baseUrl}}/api/login
-Content-Type: application/json
+# =====================
+# Category Endpoints
+# =====================
 
-{
-  "email": "marcus@email.com",
-  "password": "wrong-password"
-}
+### List all categories
+GET {{baseUrl}}/categories
 
-### Current authenticated user
-GET {{baseUrl}}/api/me
+# =====================
+# Product Endpoints
+# =====================
 
-### Logout current user
-POST {{baseUrl}}/api/logout
-
-### List categories
-GET {{baseUrl}}/api/categories
-
-### Get category by id
-GET {{baseUrl}}/api/categories/1
-
-### Category not found
-GET {{baseUrl}}/api/categories/999
-
-### Invalid category id
-GET {{baseUrl}}/api/categories/abc
+### List products by category
+GET {{baseUrl}}/categories/1/products
 
 ### Get product by id
-GET {{baseUrl}}/api/products/1
-
-### Product not found
-GET {{baseUrl}}/api/products/999
-
-### Invalid product id
-GET {{baseUrl}}/api/products/abc
-
-### List products by category id
-GET {{baseUrl}}/api/categories/1/products
-
-### Category not found when listing products
-GET {{baseUrl}}/api/categories/999/products
+GET {{baseUrl}}/products/1

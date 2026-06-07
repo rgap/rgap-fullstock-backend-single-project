@@ -56,12 +56,6 @@ export const authController = {
       const email = body.email?.trim() ?? "";
       const password = body.password ?? "";
 
-      if (!email || !password) {
-        throw new UnauthorizedError(
-          "Correo electrónico o contraseña inválidos"
-        );
-      }
-
       const user = await usersService.getUserByEmail(email);
 
       if (!user) {

@@ -9,10 +9,6 @@ export interface User {
 export type UserDto = Omit<User, "password">;
 
 export function toUserDto(user: User): UserDto {
-  return {
-    id: user.id,
-    email: user.email,
-    createdAt: user.createdAt,
-    updatedAt: user.updatedAt,
-  };
+  const { password: _, ...userDto } = user;
+  return userDto;
 }

@@ -1,11 +1,11 @@
 import express from "express";
 import morgan from "morgan";
-import routes from "@/routes.js";
-import sessionMiddleware from "@/middlewares/session.middleware.js";
 import {
-  notFoundHandler,
   errorHandler,
+  notFoundHandler,
 } from "@/middlewares/error.middleware.js";
+import sessionMiddleware from "@/middlewares/session.middleware.js";
+import routes from "@/routes.js";
 
 const app = express();
 

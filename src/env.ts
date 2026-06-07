@@ -17,6 +17,7 @@ const env: Env = {
   SESSION_MAX_AGE_HOURS: Number(process.env["SESSION_MAX_AGE_HOURS"]) || 24,
 };
 
+// Validate environment variables that do not have a default value
 if (!env.DATABASE_URL) {
   throw new Error("DATABASE_URL is not set");
 }
